@@ -1,5 +1,4 @@
-# 内核源码（太大，单独管理）
-linux/
+# 内核源码通过 submodule 管理
 
 # BusyBox 源码
 busybox/
