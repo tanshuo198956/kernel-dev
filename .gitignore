@@ -1,0 +1,18 @@
+# 内核源码（太大，单独管理）
+linux/
+
+# BusyBox 源码
+busybox/
+
+# 编译产物
+rootfs.cpio.gz
+initramfs/
+
+# 工具链
+toolchain/
+
+# macOS
+.DS_Store
+
+# IDE（launch.json/tasks.json/settings.json 保留）
+.vscode/*.log

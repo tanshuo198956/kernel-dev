@@ -1,0 +1,61 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Kernel: 自动调试",
+            "type": "gdb",
+            "request": "attach",
+            "executable": "${workspaceFolder}/linux/vmlinux",
+            "target": "localhost:1234",
+            "remote": true,
+            "cwd": "${workspaceFolder}/linux",
+            "gdbpath": "/opt/homebrew/bin/gdb",
+            "preLaunchTask": "start-qemu-debug",
+            "autorun": [
+                "set architecture aarch64",
+                "set pagination off",
+                "add-auto-load-safe-path ${workspaceFolder}/linux"
+            ],
+            "valuesFormatting": "parseText"
+        },
+        {
+            "name": "Kernel: 网络调试",
+            "type": "gdb",
+            "request": "attach",
+            "executable": "${workspaceFolder}/linux/vmlinux",
+            "target": "localhost:1234",
+            "remote": true,
+            "cwd": "${workspaceFolder}/linux",
+            "gdbpath": "/opt/homebrew/bin/gdb",
+            "preLaunchTask": "start-qemu-net-debug",
+            "autorun": [
+                "set architecture aarch64",
+                "set pagination off",
+                "add-auto-load-safe-path ${workspaceFolder}/linux",
+                "break icmp_rcv",
+                "break ip_rcv",
+                "break netif_receive_skb",
+                "break tcp_v4_rcv",
+                "continue"
+            ],
+            "valuesFormatting": "parseText"
+        },
+        {
+            "name": "Kernel: 停在启动",
+            "type": "gdb",
+            "request": "attach",
+            "executable": "${workspaceFolder}/linux/vmlinux",
+            "target": "localhost:1234",
+            "remote": true,
+            "cwd": "${workspaceFolder}/linux",
+            "gdbpath": "/opt/homebrew/bin/gdb",
+            "preLaunchTask": "start-qemu-debug",
+            "autorun": [
+                "set architecture aarch64",
+                "set pagination off",
+                "add-auto-load-safe-path ${workspaceFolder}/linux"
+            ],
+            "valuesFormatting": "parseText"
+        }
+    ]
+}

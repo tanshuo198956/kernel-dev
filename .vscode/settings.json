@@ -1,0 +1,30 @@
+{
+    "files.associations": {
+        "*.h": "c",
+        "*.c": "c"
+    },
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/linux/include",
+        "${workspaceFolder}/linux/arch/arm64/include",
+        "${workspaceFolder}/linux/arch/arm64/include/generated"
+    ],
+    "C_Cpp.default.defines": [
+        "__KERNEL__",
+        "__linux__",
+        "CONFIG_ARM64"
+    ],
+    "C_Cpp.default.cStandard": "gnu11",
+    "C_Cpp.errorSquiggles": "disabled",
+    "files.exclude": {
+        "**/.git": true,
+        "linux/.tmp_versions": true,
+        "linux/**/*.o": true,
+        "linux/**/*.ko": true,
+        "linux/**/*.cmd": true
+    },
+    "search.exclude": {
+        "linux/Documentation": true,
+        "linux/tools": true,
+        "linux/samples": true
+    }
+}

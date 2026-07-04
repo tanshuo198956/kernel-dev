@@ -1,0 +1,84 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "kill-qemu",
+            "type": "shell",
+            "command": "pkill -f qemu-system-aarch64 || true",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "start-qemu-debug",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/start-qemu-debug.sh",
+            "dependsOn": "kill-qemu",
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "QEMU",
+                    "endsPattern": "\\/ #|Please press Enter"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            }
+        },
+        {
+            "label": "start-qemu-net-debug",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/start-qemu-net-debug.sh",
+            "dependsOn": "kill-qemu",
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "QEMU",
+                    "endsPattern": "\\/ #|Please press Enter"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            }
+        },
+        {
+            "label": "编译内核",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build-kernel.sh",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "构建 initramfs",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build-initramfs.sh",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
